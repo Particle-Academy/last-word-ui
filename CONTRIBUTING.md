@@ -81,7 +81,16 @@ demo/agreement  the harness that records the viewer goldens for last-word's layo
   the same file: 8pt after a paragraph, Calibri 11, heading sizes
   20/16/14/13/12/11, a header-row fill of `#E7E7E7`, cell padding of 3/5.4pt,
   0.5pt single borders, and a band at 9pt in `#6B7280`. They live in `style.ts`
-  and `render.tsx`.
+  and `render.tsx`; their COLOURS live in `document.colors.ts`.
+- **The document's colours are data; the chrome follows the theme.** A sheet is
+  white paper in every app colour scheme, so nothing on it reads a `--fancy-*`
+  token that flips in dark mode. Every colour literal in the TypeScript lives in
+  `document.colors.ts` (a `*.colors.ts` file, which the kit keeps literal and the
+  alignment dashboard's Design card excludes). The chrome (the notices, the
+  "chart / image unavailable" boxes) reads `--fancy-*` tokens with the exact old
+  colour as fallback. `tests/theme-tokens.test.tsx` fails on a new literal
+  anywhere else; the hr rule's `#000000` in `styles.css` / `viewer-css.ts` is
+  its one allowance, because CSS cannot import the module.
 - `src/styles.css` and `src/viewer-css.ts` hold the same rules
   (`styles.test.ts` checks this), plus the `@font-face` rules in `styles.css`.
 - **Calibri and default text is the bundled Carlito, and only that is

@@ -117,10 +117,11 @@ describe("DocViewer", () => {
 
     const callout = notice()!.querySelector<HTMLElement>("[data-react-fancy-callout]")!;
     expect(callout.getAttribute("role")).toBe("alert");
-    expect(callout.className).toContain("bg-amber-50");
-    expect(callout.className).toContain("dark:bg-amber-950/50");
-    expect(callout.className).toContain("text-amber-900");
-    expect(callout.className).toContain("dark:text-amber-100");
+    // The warning intent: the theme's tokens, falling back to the amber it always painted.
+    expect(callout.className).toContain("bg-[color:var(--fancy-p-warning-50,var(--color-amber-50))]");
+    expect(callout.className).toContain("dark:bg-[color:var(--fancy-p-warning-950,var(--color-amber-950))]/50");
+    expect(callout.className).toContain("text-[color:var(--fancy-p-warning-900,var(--color-amber-900))]");
+    expect(callout.className).toContain("dark:text-[color:var(--fancy-p-warning-100,var(--color-amber-100))]");
   });
 
   it("onLayout carries what was not shown", () => {

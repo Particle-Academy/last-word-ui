@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: needs `@particle-academy/react-fancy` 6.33.0 or newer** (peer range `>=6.33.0 <7.0.0`, was `>=5.0.0`), the release that added the intent colours used below. **To do:** `npm install @particle-academy/react-fancy@^6.33.0` before or with this upgrade.
+- **The viewer's chrome follows the theme.** The page-settings and tracked-changes notices pass react-fancy's `warning` intent instead of the fixed `amber` hue, and the "chart / image unavailable" boxes read `--fancy-border-strong` and `--fancy-text-muted`. Each falls back to the exact colour it painted, so nothing looks different until a theme sets them (the demo renders pixel-identical).
+- **The document itself does not**, by design: a sheet is white paper in every app colour scheme, and its colours are the writer's defaults so the preview matches Word. Those colours now live in one module, `document.colors.ts`; the values and the exported `OFFICE_PALETTE` are unchanged. A source scan test fails on a colour literal anywhere else.
+
 ### Security
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.

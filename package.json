@@ -57,7 +57,7 @@
   },
   "peerDependencies": {
     "@particle-academy/fancy-echarts": ">=6.1.0 <7.0.0",
-    "@particle-academy/react-fancy": ">=5.0.0",
+    "@particle-academy/react-fancy": ">=6.33.0 <7.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -68,7 +68,7 @@
   },
   "devDependencies": {
     "@particle-academy/last-word": "^0.11.0",
-    "@particle-academy/react-fancy": "^5.71.2",
+    "@particle-academy/react-fancy": "^6.33.0",
     "@types/node": "^22.20.5",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",

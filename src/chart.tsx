@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import type { ChartBlock } from "./types";
+import { OFFICE_PALETTE } from "./document.colors";
 
 /** What `renderChart` is given for one chart block. */
 export interface ChartRenderArgs {
@@ -25,8 +26,8 @@ export interface ChartRenderArgs {
  */
 export type RenderChart = (chart: ChartRenderArgs) => ReactNode | undefined;
 
-/** last-word's default chart palette (Office's), so an unstyled chart is the colour it is in Word. */
-export const OFFICE_PALETTE = ["#4472C4", "#ED7D31", "#A5A5A5", "#FFC000", "#5B9BD5", "#70AD47", "#264478", "#9E480E"];
+/** last-word's default chart palette (Office's): document data, see document.colors.ts. */
+export { OFFICE_PALETTE };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -196,8 +197,9 @@ function Placeholder({ width, height, title }: { width: number; height: number; 
       style={{
         width,
         height,
-        border: "0.75pt dashed #9CA3AF",
-        color: "#6B7280",
+        // Viewer chrome on the paper: light tokens only, since the sheet never goes dark.
+        border: "0.75pt dashed var(--fancy-border-strong, #9CA3AF)",
+        color: "var(--fancy-text-muted, #6B7280)",
         fontSize: "9pt",
         display: "flex",
         alignItems: "center",

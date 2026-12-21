@@ -7,6 +7,7 @@ import { safeHref } from "./links";
 import { isDeletedRun } from "./revisions";
 import { SignFieldBox, signField, type RenderSignField } from "./sign-fields";
 import { PX_PER_PT } from "./geometry";
+import { INK } from "./document.colors";
 import {
   BAND_COLOR,
   BAND_SIZE,
@@ -288,7 +289,7 @@ function ImageView({ block }: { block: ImageBlock }) {
       ) : (
         <div
           data-lw-image-missing=""
-          style={{ width: size.width, height: size.height, border: "0.75pt dashed #9CA3AF", color: "#6B7280", fontSize: pt(9), padding: pt(4), boxSizing: "border-box" }}
+          style={{ width: size.width, height: size.height, border: "0.75pt dashed var(--fancy-border-strong, #9CA3AF)", color: "var(--fancy-text-muted, #6B7280)", fontSize: pt(9), padding: pt(4), boxSizing: "border-box" }}
         >
           {typeof block.alt === "string" && block.alt !== "" ? block.alt : "Image"}
         </div>
@@ -492,7 +493,7 @@ export function FootnoteView({ id, footnote }: { id: number; footnote: Footnote 
 export function FootnoteSeparator({ height }: { height: string }) {
   return (
     <div data-lw-footnote-separator="" style={{ height, display: "flex", alignItems: "center" }}>
-      <div style={{ width: pt(144), borderTop: `${pt(0.5)} solid #000000` }} />
+      <div style={{ width: pt(144), borderTop: `${pt(0.5)} solid ${INK}` }} />
     </div>
   );
 }

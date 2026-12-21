@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Border, BoxBorders, ParagraphProps } from "./types";
+import { INK } from "./document.colors";
 
 /** A length in points, as CSS. The page is laid out in pt so it matches the file 1:1. */
 export const pt = (n: number): string => `${Math.round(n * 1000) / 1000}pt`;
@@ -17,12 +18,9 @@ export const DEFAULT_SPACE_AFTER = 8;
 export const DEFAULT_FONT = "Calibri";
 export const DEFAULT_SIZE = 11;
 export const HEADING_SIZES = [20, 16, 14, 13, 12, 11] as const;
-export const HEADER_FILL = "#E7E7E7";
-export const CODE_FILL = "#F2F2F2";
-export const LINK_COLOR = "#0563C1";
-export const QUOTE_COLOR = "#595959";
+// The writer's colours are document data: see document.colors.ts.
+export { HEADER_FILL, CODE_FILL, LINK_COLOR, QUOTE_COLOR, BAND_COLOR } from "./document.colors";
 export const BAND_SIZE = 9;
-export const BAND_COLOR = "#6B7280";
 export const FOOTNOTE_SIZE = 10;
 /** The rule above a page's footnotes, and the space it takes. */
 export const FOOTNOTE_SEPARATOR_PT = 12;
@@ -79,7 +77,7 @@ export function typography(defaultFont: unknown, size: number): CSSProperties {
     fontFamily: fontStack(defaultFont),
     fontSize: pt(size),
     lineHeight: SINGLE_LINE,
-    color: "#000000",
+    color: INK,
     textAlign: "left",
     fontKerning: "none",
     fontVariantLigatures: "none",
@@ -103,7 +101,7 @@ export function borderCss(b: Border | undefined): string | undefined {
   if (!style) return "none";
   // A double rule needs room for two lines and a gap to be visible at all.
   const width = Math.max(style === "double" ? 2.25 : 0.25, num(b.width, 0.5));
-  return `${pt(width)} ${style} ${hex(b.color) ?? "#000000"}`;
+  return `${pt(width)} ${style} ${hex(b.color) ?? INK}`;
 }
 
 /** The paragraph box: indents, alignment, shading, borders and line height. */

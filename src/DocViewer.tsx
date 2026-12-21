@@ -25,6 +25,7 @@ import { carlitoUrls } from "./font-urls";
 import { carlitoFaces, fontFaceCss } from "./fonts";
 import { DEFAULT_SIZE, DEFAULT_SPACE_AFTER, FOOTNOTE_SEPARATOR_PT, num, pt, px, typography as typographyStyle } from "./style";
 import { VIEWER_CSS } from "./viewer-css";
+import { PAPER } from "./document.colors";
 import type { Block, Doc, TableBlock } from "./types";
 
 export interface DocViewerLayout {
@@ -346,14 +347,14 @@ export function DocViewer({
       {/* Outside the measuring copy and the sheets, so it moves no page break. */}
       {notShown.length > 0 && (
         <div data-lw-layout-notice="" style={{ marginBottom: gap }}>
-          <Callout color="amber">{LAYOUT_NOTICE}</Callout>
+          <Callout color="warning">{LAYOUT_NOTICE}</Callout>
         </div>
       )}
 
       {/* Tracked-changes fail-safe. Outside the measuring copy and the sheets too. */}
       {revisions.length > 0 && (
         <div data-lw-tracked-changes-notice="" data-lw-revisions={revisions.length} style={{ marginBottom: gap }}>
-          <Callout color="amber">{TRACKED_CHANGES_NOTICE}</Callout>
+          <Callout color="warning">{TRACKED_CHANGES_NOTICE}</Callout>
         </div>
       )}
 
@@ -514,7 +515,7 @@ function PageView({ page, pages, section, sectionPages, start, stretch, box, sca
           height: pt(g.height),
           transform: scale === 1 ? undefined : `scale(${scale})`,
           transformOrigin: "top left",
-          backgroundColor: "#FFFFFF",
+          backgroundColor: PAPER,
           boxShadow: "0 1px 3px rgba(0,0,0,0.18), 0 0 0 0.5px rgba(0,0,0,0.08)",
           overflow: "hidden",
         }}

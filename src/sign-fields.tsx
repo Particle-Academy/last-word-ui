@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Text } from "@particle-academy/react-fancy";
 import { pt, SINGLE_LINE } from "./style";
+import { SIGN_LABEL_COLOR, SIGN_RULE_COLOR } from "./document.colors";
 import type { SignFieldBlock } from "./types";
 
 /**
@@ -36,10 +37,10 @@ const FIELD_ID = /^[A-Za-z0-9_-]{1,64}$/;
 const LABEL_MAX = 200;
 /** fine-print's field label: 8pt in `#6B7280`, 2pt under the rule. */
 const LABEL_SIZE = 8;
-const LABEL_COLOR = "#6B7280";
+const LABEL_COLOR = SIGN_LABEL_COLOR;
 const LABEL_GAP = 2;
 /** The rule under the box: 0.75pt, a dark grey. */
-const RULE = `${pt(0.75)} solid #333333`;
+const RULE = `${pt(0.75)} solid ${SIGN_RULE_COLOR}`;
 
 /** What `renderField` is given: the node's facts, JSON-friendly. */
 export interface DocSignField {
