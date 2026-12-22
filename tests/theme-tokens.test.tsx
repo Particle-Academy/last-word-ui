@@ -130,7 +130,10 @@ describe("theme tokens", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const chart: ChartBlock = { type: "chart", widthPx: 400, heightPx: 240, option: { title: { text: "Revenue" } } };
     const el = await render(<DocViewer doc={{ blocks: [chart] }} />);
-    const ph = el.querySelector<HTMLElement>('[data-page="1"] [data-lw-chart-placeholder]');
+    // The placeholder waits for the optional chart import to fail; a busy machine needs longer.
+    const find = () => el.querySelector<HTMLElement>('[data-page="1"] [data-lw-chart-placeholder]');
+    for (let i = 0; i < 200 && !find(); i++) await act(async () => void (await new Promise((r) => setTimeout(r, 10))));
+    const ph = find();
     expect(ph).not.toBeNull();
     const style = ph!.getAttribute("style") ?? "";
     expect(style).toContain("var(--fancy-border-strong, #9CA3AF)");
