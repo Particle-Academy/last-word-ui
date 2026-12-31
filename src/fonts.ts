@@ -61,7 +61,7 @@ export function carlitoFaces(doc: Doc): string[] {
       if (r.footnote && typeof r.footnote === "object") blocks(r.footnote.blocks, false, false);
       const hasFont = typeof r.font === "string" && r.font !== "";
       if (r.code || !(hasFont ? usesCarlito(r.font) : docCarlito)) continue;
-      used.add(`${bold || r.bold ? 700 : 400}:${italic || r.italic ? "italic" : "normal"}`);
+      used.add(`${r.bold || (bold && r.bold !== false) ? 700 : 400}:${r.italic || (italic && r.italic !== false) ? "italic" : "normal"}`);
     }
   };
   const blocks = (list: unknown, bold: boolean, italic: boolean): void => {
@@ -79,7 +79,7 @@ export function carlitoFaces(doc: Doc): string[] {
           const items = (xs: unknown): void => {
             if (!Array.isArray(xs)) return;
             for (const it of xs as Array<{ runs?: unknown; children?: unknown }>) {
-              runs(it?.runs, bold, false);
+              runs(it?.runs, false, false);
               items(it?.children);
             }
           };
@@ -88,11 +88,11 @@ export function carlitoFaces(doc: Doc): string[] {
         }
         // Only a quote's own paragraphs are italic, as render.tsx draws them.
         case "quote":
-          blocks(b.blocks, bold, true);
+          blocks(b.blocks, false, true);
           break;
         case "table":
           for (const row of Array.isArray(b.rows) ? b.rows : []) {
-            for (const cell of Array.isArray(row?.cells) ? row.cells : []) blocks(cell?.blocks, bold || row.header === true, false);
+            for (const cell of Array.isArray(row?.cells) ? row.cells : []) blocks(cell?.blocks, row.header === true, false);
           }
           break;
         default:

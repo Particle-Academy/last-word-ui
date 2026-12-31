@@ -55,7 +55,7 @@ export interface RenderContext {
   text: "paragraph" | "quote" | "footnote";
   /** Text column in points. */
   contentWidth: number;
-  /** Runs draw bold (a table header row). */
+  /** Runs draw bold: the paragraphs and headings a header row's cell holds itself. */
   bold?: boolean;
   /** The hidden measuring copy: a chart is only its sized box there, never drawn. */
   measuring?: boolean;
@@ -91,8 +91,11 @@ function RunView({ run }: { run: Run }) {
   if (ctx.fields) text = substituteFields(text, ctx.fields);
 
   const s: CSSProperties = {};
-  if (run.bold || ctx.bold) s.fontWeight = 700;
+  // `false` is not the same as absent: it turns off what a heading, a quote or a header row turns on.
+  if (run.bold || (ctx.bold && run.bold !== false)) s.fontWeight = 700;
+  else if (run.bold === false) s.fontWeight = 400;
   if (run.italic) s.fontStyle = "italic";
+  else if (run.italic === false) s.fontStyle = "normal";
   const deco = [run.underline ? "underline" : "", run.strike ? "line-through" : ""].filter(Boolean).join(" ");
   if (run.smallCaps) s.fontVariant = "small-caps";
   if (typeof run.size === "number" && run.size > 0) s.fontSize = pt(run.size);
@@ -116,7 +119,7 @@ function RunView({ run }: { run: Run }) {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        style={{ color: color ?? LINK_COLOR, textDecoration: "underline" }}
+        style={{ color: color ?? LINK_COLOR, textDecoration: run.underline === false ? "none" : "underline" }}
       >
         {text}
       </a>
@@ -191,7 +194,9 @@ export function BlockView({ block, near = ALONE }: { block: Block; near?: Neighb
     case "list":
       return (
         <div data-lw-kind="list" style={{ display: "flow-root" }}>
-          <ListLevel items={block.items} ordered={block.ordered === true} first={near.before !== "list"} last={near.after !== "list"} />
+          <WithContext value={{ bold: false }}>
+            <ListLevel items={block.items} ordered={block.ordered === true} first={near.before !== "list"} last={near.after !== "list"} />
+          </WithContext>
         </div>
       );
     case "table":
@@ -223,7 +228,7 @@ export function BlockView({ block, near = ALONE }: { block: Block; near?: Neighb
     case "quote":
       return (
         <div data-lw-kind="quote" style={{ display: "flow-root" }}>
-          <WithContext value={{ text: "quote" }}>
+          <WithContext value={{ text: "quote", bold: false }}>
             <Blocks blocks={block.blocks} near={near} />
           </WithContext>
         </div>
@@ -456,7 +461,7 @@ export function TableView({ block, rows }: { block: TableBlock; rows?: number[] 
                     >
                       <WithContext
                         value={{
-                          bold: header || ctx.bold,
+                          bold: header,
                           text: "paragraph",
                           contentWidth: (ctx.contentWidth * widthPct * (pct.slice(gc.col, gc.col + gc.colSpan).reduce((a, b) => a + b, 0) / 100)) / 100,
                         }}

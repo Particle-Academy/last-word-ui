@@ -28,6 +28,9 @@ function height(el: Element | null | undefined): number {
  * found by merging the vertical extents of every text fragment's client rects,
  * so a line holding mixed sizes is still one line, and a cut can only fall
  * where NO text crosses -- inside a quote holding a table, too.
+ *
+ * A fragment's rect is as tall as its font, so at a line height tighter than that
+ * the rects of two lines overlap. Each is cut to its own line first.
  */
 export function lineBreakpoints(el: HTMLElement): number[] {
   if (typeof document === "undefined" || typeof document.createRange !== "function") return [];
@@ -40,8 +43,17 @@ export function lineBreakpoints(el: HTMLElement): number[] {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (!node.nodeValue) continue;
     range.selectNodeContents(node);
+    const line = node.parentElement ? parseFloat(getComputedStyle(node.parentElement).lineHeight) : NaN;
     for (const r of Array.from(range.getClientRects())) {
-      if (r.height > 0) spans.push([r.top - top, r.bottom - top]);
+      if (r.height <= 0) continue;
+      const over = r.height - line;
+      if (!(over > 0)) {
+        spans.push([r.top - top, r.bottom - top]);
+        continue;
+      }
+      // Blink takes the excess from both sides, in whole px from the top one.
+      const from = r.top - top + Math.ceil(over / 2);
+      spans.push([from, Math.min(r.bottom - top, from + Math.floor(line * 64) / 64)]);
     }
   }
   spans.sort((a, b) => a[0] - b[0]);
@@ -120,7 +132,8 @@ export function measure(root: HTMLElement, blocks: Block[], stretchCount = 1): M
       const r = el.getBoundingClientRect();
       return { id, at: Math.min(h, Math.max(0, (r.top + r.bottom) / 2 - top)), height: nh };
     });
-    const keepNext = block.type === "heading" || (block as { keepNext?: unknown }).keepNext === true;
+    const own = (block as { keepNext?: unknown }).keepNext;
+    const keepNext = own === true || (block.type === "heading" && own !== false);
     return {
       type: "block",
       id: blockId(i),

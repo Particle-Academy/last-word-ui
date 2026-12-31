@@ -16688,6 +16688,2730 @@
      }
     }
    }
+  },
+  {
+   "id": "switched-off",
+   "about": "Bold, italic, underline and keepNext set to false where a heading, a quote or a header row turns them on, quotes and lists in unusual places, and sizes a .docx rounds.",
+   "words": 946,
+   "doc": {
+    "defaultSize": 10.3,
+    "styles": {
+     "heading1": {
+      "size": 15.3,
+      "lineHeight": 1.151
+     },
+     "list": {
+      "indentLeft": 20.33
+     }
+    },
+    "blocks": [
+     {
+      "type": "heading",
+      "level": 1,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+        "bold": false,
+        "italic": false,
+        "underline": false
+       }
+      ]
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "runs": [
+       {
+        "text": "Heavy, then "
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+        "bold": false,
+        "italic": false,
+        "underline": false
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "Slanted, then "
+         },
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+          "bold": false,
+          "italic": false,
+          "underline": false
+         }
+        ]
+       },
+       {
+        "type": "quote",
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "heading",
+        "level": 3,
+        "runs": [
+         {
+          "text": "A heading in a quote"
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Cell"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       {
+        "header": true,
+        "cells": [
+         {
+          "blocks": [
+           {
+            "type": "paragraph",
+            "runs": [
+             {
+              "text": "Bold head, "
+             },
+             {
+              "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+              "bold": false,
+              "italic": false,
+              "underline": false
+             },
+             {
+              "text": "",
+              "footnote": {
+               "blocks": [
+                {
+                 "type": "list",
+                 "items": [
+                  {
+                   "runs": [
+                    {
+                     "text": "A list in a note"
+                    }
+                   ]
+                  },
+                  {
+                   "runs": [
+                    {
+                     "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+                    }
+                   ]
+                  }
+                 ]
+                },
+                {
+                 "type": "paragraph",
+                 "spaceBefore": 3,
+                 "runs": [
+                  {
+                   "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+                  }
+                 ]
+                }
+               ]
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "blocks": [
+           {
+            "type": "list",
+            "items": [
+             {
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "quote",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "list",
+      "items": [
+       {
+        "runs": [
+         {
+          "text": "Alone and set in"
+         }
+        ],
+        "indentLeft": 90,
+        "children": [
+         {
+          "runs": [
+           {
+            "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+           }
+          ],
+          "indentRight": 40
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "list",
+        "items": [
+         {
+          "runs": [
+           {
+            "text": "Touches the list above"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "1. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "2. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "3. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "4. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "5. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "6. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "7. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "8. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "9. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "10. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "11. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "12. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "heading",
+      "level": 2,
+      "keepNext": false,
+      "runs": [
+       {
+        "text": "Left at the foot of its page"
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     }
+    ]
+   },
+   "viewer": {
+    "pages": 3,
+    "pageStarts": [
+     0,
+     6,
+     19
+    ],
+    "continued": [
+     false,
+     false,
+     false
+    ],
+    "pageBlocks": [
+     [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     [
+      19
+     ]
+    ],
+    "bands": {
+     "separator": 16,
+     "footnote:1": 83.265625
+    },
+    "packer": {
+     "items": [
+      {
+       "type": "block",
+       "id": "b0",
+       "height": 135.25,
+       "breakpoints": [
+        69.8125
+       ],
+       "keepNext": true
+      },
+      {
+       "type": "block",
+       "id": "b1",
+       "height": 131.6875,
+       "breakpoints": [
+        68.921875
+       ],
+       "keepNext": true
+      },
+      {
+       "type": "block",
+       "id": "b2",
+       "height": 248.578125,
+       "breakpoints": [
+        17,
+        34.671875,
+        52.34375,
+        80.671875,
+        98.34375,
+        116.015625,
+        166.34375,
+        196.90625,
+        214.578125
+       ]
+      },
+      {
+       "type": "table",
+       "id": "b3",
+       "rows": [
+        {
+         "height": 136.34375,
+         "footnotes": [
+          {
+           "id": 1,
+           "height": 83.265625
+          }
+         ]
+        }
+       ],
+       "headerRows": 1
+      },
+      {
+       "type": "block",
+       "id": "b4",
+       "height": 53.015625,
+       "breakpoints": [
+        17,
+        34.671875
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b5",
+       "height": 28.328125
+      },
+      {
+       "type": "block",
+       "id": "b6",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b7",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b8",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b9",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b10",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b11",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b12",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b13",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b14",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b15",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b16",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b17",
+       "height": 63.671875
+      },
+      {
+       "type": "block",
+       "id": "b18",
+       "height": 50.921875
+      },
+      {
+       "type": "block",
+       "id": "b19",
+       "height": 63.671875
+      }
+     ],
+     "options": {
+      "pageHeight": 864,
+      "firstPageHeight": 864,
+      "evenPageHeight": 864,
+      "footnoteSeparator": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "tight-lines",
+   "about": "Lines set closer than the font is tall, still cut between two of them, and tables in quotes with text side by side at different heights.",
+   "words": 4086,
+   "doc": {
+    "styles": {
+     "paragraph": {
+      "lineHeight": 1
+     },
+     "quote": {
+      "lineHeight": 0.95
+     }
+    },
+    "blocks": [
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 1."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 0.8,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 1."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 2."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 0.9,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "borders": {
+         "top": {
+          "style": "single",
+          "width": 2.25
+         },
+         "bottom": {
+          "style": "single",
+          "width": 1.5
+         },
+         "insideH": {
+          "style": "single",
+          "width": 0.75
+         }
+        },
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 2."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 3."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 1.05,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 3."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 4."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 1.1,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "borders": {
+         "top": {
+          "style": "single",
+          "width": 2.25
+         },
+         "bottom": {
+          "style": "single",
+          "width": 1.5
+         },
+         "insideH": {
+          "style": "single",
+          "width": 0.75
+         }
+        },
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 4."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 5."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 1.5,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 5."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+       },
+       {
+        "text": "Larger words here. ",
+        "size": 17
+       },
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+        "bold": true
+       },
+       {
+        "text": "smaller words",
+        "size": 7
+       },
+       {
+        "text": "",
+        "footnote": {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tight note 6."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "paragraph",
+      "lineHeight": 2,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       },
+       {
+        "type": "table",
+        "borders": {
+         "top": {
+          "style": "single",
+          "width": 2.25
+         },
+         "bottom": {
+          "style": "single",
+          "width": 1.5
+         },
+         "insideH": {
+          "style": "single",
+          "width": 0.75
+         }
+        },
+        "rows": [
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "center",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Middle"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "valign": "bottom",
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Low"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "Lower"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "cells": [
+           {
+            "blocks": [
+             {
+              "type": "heading",
+              "level": 2,
+              "runs": [
+               {
+                "text": "Larger"
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             },
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. "
+               },
+               {
+                "text": "Larger words here. ",
+                "size": 17
+               },
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. ",
+                "bold": true
+               },
+               {
+                "text": "smaller words",
+                "size": 7
+               },
+               {
+                "text": "",
+                "footnote": {
+                 "blocks": [
+                  {
+                   "type": "paragraph",
+                   "runs": [
+                    {
+                     "text": "Tight note 6."
+                    }
+                   ]
+                  }
+                 ]
+                }
+               },
+               {
+                "text": " The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "blocks": [
+             {
+              "type": "paragraph",
+              "runs": [
+               {
+                "text": "One"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "viewer": {
+    "pages": 10,
+    "pageStarts": [
+     0,
+     2,
+     5,
+     5,
+     8,
+     10,
+     11,
+     14,
+     15,
+     17
+    ],
+    "continued": [
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "pageBlocks": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      2,
+      3,
+      4,
+      5
+     ],
+     [
+      5
+     ],
+     [
+      5,
+      6,
+      7,
+      8
+     ],
+     [
+      8,
+      9,
+      10
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      11,
+      12,
+      13,
+      14
+     ],
+     [
+      14,
+      15
+     ],
+     [
+      15,
+      16,
+      17
+     ],
+     [
+      17
+     ]
+    ],
+    "bands": {
+     "separator": 16,
+     "footnote:1": 15.59375,
+     "footnote:2": 15.59375,
+     "footnote:3": 15.59375,
+     "footnote:4": 15.59375,
+     "footnote:5": 15.59375,
+     "footnote:6": 15.59375,
+     "footnote:7": 15.59375,
+     "footnote:8": 15.59375,
+     "footnote:9": 15.59375,
+     "footnote:10": 15.59375,
+     "footnote:11": 15.59375,
+     "footnote:12": 15.59375
+    },
+    "packer": {
+     "items": [
+      {
+       "type": "block",
+       "id": "b0",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 1,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b1",
+       "height": 106.6875,
+       "breakpoints": [
+        27.4375,
+        41.15625,
+        54.875,
+        68.59375
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b2",
+       "height": 960.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        81.546875,
+        98.703125,
+        115.859375,
+        150.171875,
+        184.484375,
+        201.640625,
+        272.765625,
+        289.921875,
+        352.046875,
+        369.203125,
+        386.359375,
+        403.515625,
+        420.671875,
+        447.34375,
+        473.859375,
+        490.859375,
+        508.015625,
+        525.171875,
+        542.328125,
+        559.484375,
+        576.640625,
+        593.796875,
+        610.953125,
+        628.109375,
+        645.265625,
+        662.421875,
+        679.578125,
+        696.734375,
+        713.890625,
+        731.046875,
+        748.203125,
+        765.359375,
+        782.515625,
+        799.671875,
+        816.828125,
+        833.984375,
+        851.140625,
+        868.296875,
+        885.453125,
+        917.5625,
+        933.859375
+       ],
+       "footnotes": [
+        {
+         "id": 2,
+         "at": 598.0625,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b3",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 3,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b4",
+       "height": 118.71875,
+       "breakpoints": [
+        30.875,
+        46.3125,
+        61.75,
+        77.1875
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b5",
+       "height": 963.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        83.546875,
+        100.703125,
+        117.859375,
+        152.171875,
+        186.484375,
+        203.640625,
+        274.765625,
+        291.921875,
+        354.046875,
+        371.203125,
+        388.359375,
+        405.515625,
+        422.671875,
+        449.34375,
+        475.859375,
+        492.859375,
+        510.015625,
+        527.171875,
+        544.328125,
+        561.484375,
+        578.640625,
+        595.796875,
+        612.953125,
+        630.109375,
+        647.265625,
+        664.421875,
+        681.578125,
+        698.734375,
+        715.890625,
+        733.046875,
+        750.203125,
+        767.359375,
+        784.515625,
+        801.671875,
+        818.828125,
+        835.984375,
+        853.140625,
+        870.296875,
+        887.453125,
+        920.5625,
+        936.859375
+       ],
+       "footnotes": [
+        {
+         "id": 4,
+         "at": 600.0625,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b6",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 5,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b7",
+       "height": 136.765625,
+       "breakpoints": [
+        36.015625,
+        54.03125,
+        72.046875,
+        90.0625
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b8",
+       "height": 960.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        81.546875,
+        98.703125,
+        115.859375,
+        150.171875,
+        184.484375,
+        201.640625,
+        272.765625,
+        289.921875,
+        352.046875,
+        369.203125,
+        386.359375,
+        403.515625,
+        420.671875,
+        447.34375,
+        473.859375,
+        490.859375,
+        508.015625,
+        525.171875,
+        542.328125,
+        559.484375,
+        576.640625,
+        593.796875,
+        610.953125,
+        628.109375,
+        645.265625,
+        662.421875,
+        679.578125,
+        696.734375,
+        713.890625,
+        731.046875,
+        748.203125,
+        765.359375,
+        782.515625,
+        799.671875,
+        816.828125,
+        833.984375,
+        851.140625,
+        868.296875,
+        885.453125,
+        917.5625,
+        933.859375
+       ],
+       "footnotes": [
+        {
+         "id": 6,
+         "at": 598.0625,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b9",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 7,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b10",
+       "height": 142.78125,
+       "breakpoints": [
+        36.875,
+        55.75,
+        74.625,
+        93.5
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b11",
+       "height": 963.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        83.546875,
+        100.703125,
+        117.859375,
+        152.171875,
+        186.484375,
+        203.640625,
+        274.765625,
+        291.921875,
+        354.046875,
+        371.203125,
+        388.359375,
+        405.515625,
+        422.671875,
+        449.34375,
+        475.859375,
+        492.859375,
+        510.015625,
+        527.171875,
+        544.328125,
+        561.484375,
+        578.640625,
+        595.796875,
+        612.953125,
+        630.109375,
+        647.265625,
+        664.421875,
+        681.578125,
+        698.734375,
+        715.890625,
+        733.046875,
+        750.203125,
+        767.359375,
+        784.515625,
+        801.671875,
+        818.828125,
+        835.984375,
+        853.140625,
+        870.296875,
+        887.453125,
+        920.5625,
+        936.859375
+       ],
+       "footnotes": [
+        {
+         "id": 8,
+         "at": 600.0625,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b12",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 9,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b13",
+       "height": 190.796875,
+       "breakpoints": [
+        46.734375,
+        72.46875,
+        98.203125,
+        123.9375
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b14",
+       "height": 960.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        81.546875,
+        98.703125,
+        115.859375,
+        150.171875,
+        184.484375,
+        201.640625,
+        272.765625,
+        289.921875,
+        352.046875,
+        369.203125,
+        386.359375,
+        403.515625,
+        420.671875,
+        447.34375,
+        473.859375,
+        490.859375,
+        508.015625,
+        525.171875,
+        542.328125,
+        559.484375,
+        576.640625,
+        593.796875,
+        610.953125,
+        628.109375,
+        645.265625,
+        662.421875,
+        679.578125,
+        696.734375,
+        713.890625,
+        731.046875,
+        748.203125,
+        765.359375,
+        782.515625,
+        799.671875,
+        816.828125,
+        833.984375,
+        851.140625,
+        868.296875,
+        885.453125,
+        917.5625,
+        933.859375
+       ],
+       "footnotes": [
+        {
+         "id": 10,
+         "at": 598.0625,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b15",
+       "height": 191.578125,
+       "breakpoints": [
+        34.15625,
+        60.828125,
+        77.828125,
+        94.984375,
+        112.140625,
+        129.296875,
+        146.453125
+       ],
+       "footnotes": [
+        {
+         "id": 11,
+         "at": 82.09375,
+         "height": 15.59375
+        }
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b16",
+       "height": 250.953125,
+       "breakpoints": [
+        60.328125,
+        94.65625,
+        128.984375,
+        163.3125
+       ]
+      },
+      {
+       "type": "block",
+       "id": "b17",
+       "height": 963.8125,
+       "breakpoints": [
+        16.296875,
+        32.59375,
+        48.890625,
+        83.546875,
+        100.703125,
+        117.859375,
+        152.171875,
+        186.484375,
+        203.640625,
+        274.765625,
+        291.921875,
+        354.046875,
+        371.203125,
+        388.359375,
+        405.515625,
+        422.671875,
+        449.34375,
+        475.859375,
+        492.859375,
+        510.015625,
+        527.171875,
+        544.328125,
+        561.484375,
+        578.640625,
+        595.796875,
+        612.953125,
+        630.109375,
+        647.265625,
+        664.421875,
+        681.578125,
+        698.734375,
+        715.890625,
+        733.046875,
+        750.203125,
+        767.359375,
+        784.515625,
+        801.671875,
+        818.828125,
+        835.984375,
+        853.140625,
+        870.296875,
+        887.453125,
+        920.5625,
+        936.859375
+       ],
+       "footnotes": [
+        {
+         "id": 12,
+         "at": 600.0625,
+         "height": 15.59375
+        }
+       ]
+      }
+     ],
+     "options": {
+      "pageHeight": 864,
+      "firstPageHeight": 864,
+      "evenPageHeight": 864,
+      "footnoteSeparator": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "long-switched-off",
+   "about": "Text long enough that a heading, a quote and a header cell take fewer or more lines when bold and italic are left on.",
+   "words": 1955,
+   "doc": {
+    "blocks": [
+     {
+      "type": "heading",
+      "level": 3,
+      "runs": [
+       {
+        "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+        "bold": false,
+        "italic": false,
+        "underline": false
+       }
+      ]
+     },
+     {
+      "type": "quote",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "runs": [
+         {
+          "text": "A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag? A manager at a small agency asks again: has Anna an agenda, a map, a tag and a bag?",
+          "bold": false,
+          "italic": false,
+          "underline": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       {
+        "header": true,
+        "cells": [
+         {
+          "blocks": [
+           {
+            "type": "paragraph",
+            "runs": [
+             {
+              "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one.",
+              "bold": false,
+              "italic": false,
+              "underline": false
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "rows": [
+       {
+        "header": true,
+        "cells": [
+         {
+          "blocks": [
+           {
+            "type": "list",
+            "items": [
+             {
+              "runs": [
+               {
+                "text": "The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one. The team reviewed the plan for the quarter and agreed the next steps, with an owner and a date for each one."
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "viewer": {
+    "pages": 3,
+    "pageStarts": [
+     0,
+     1,
+     3
+    ],
+    "continued": [
+     false,
+     true,
+     false
+    ],
+    "pageBlocks": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      3
+     ]
+    ],
+    "bands": {},
+    "packer": {
+     "items": [
+      {
+       "type": "block",
+       "id": "b0",
+       "height": 778,
+       "breakpoints": [
+        62.5625,
+        86.125,
+        109.6875,
+        133.25,
+        156.8125,
+        180.375,
+        203.9375,
+        227.5,
+        251.0625,
+        274.625,
+        298.1875,
+        321.75,
+        345.3125,
+        368.875,
+        392.4375,
+        416,
+        439.5625,
+        463.125,
+        486.6875,
+        510.25,
+        533.8125,
+        557.375,
+        580.9375,
+        604.5,
+        628.0625,
+        651.625,
+        675.1875,
+        698.75,
+        722.3125
+       ],
+       "keepNext": true
+      },
+      {
+       "type": "block",
+       "id": "b1",
+       "height": 399.484375,
+       "breakpoints": [
+        18,
+        36.515625,
+        55.03125,
+        73.546875,
+        92.0625,
+        110.578125,
+        129.09375,
+        147.609375,
+        166.125,
+        184.640625,
+        203.15625,
+        221.671875,
+        240.1875,
+        258.703125,
+        277.21875,
+        295.734375,
+        314.25,
+        332.765625,
+        351.28125,
+        369.796875
+       ]
+      },
+      {
+       "type": "table",
+       "id": "b2",
+       "rows": [
+        {
+         "height": 501.0625
+        }
+       ],
+       "headerRows": 1
+      },
+      {
+       "type": "table",
+       "id": "b3",
+       "rows": [
+        {
+         "height": 556.609375
+        }
+       ],
+       "headerRows": 1
+      }
+     ],
+     "options": {
+      "pageHeight": 864,
+      "firstPageHeight": 864,
+      "evenPageHeight": 864,
+      "footnoteSeparator": 0
+     }
+    }
+   }
   }
  ]
 }

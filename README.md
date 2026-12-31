@@ -114,7 +114,8 @@ const doc = {
 
 The keys are `size`, `spaceBefore`, `spaceAfter`, `lineHeight`, `indentLeft` and
 `indentRight`: points, and a multiple for `lineHeight`. What a block or a run says
-itself wins over `styles`, and `styles` wins over the defaults. A name or a value
+itself wins over `styles`, and `styles` wins over the defaults; `bold`, `italic`,
+`underline` or `keepNext` set to `false` turns off what a style turns on. A name or a value
 last-word refuses (a size of 0, a string) is ignored and the default is drawn.
 `title` is accepted and draws nothing: no block is set in it.
 

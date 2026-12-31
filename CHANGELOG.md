@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     paragraph's own `indentLeft` replaces the quote's instead of adding to it;
   - a list item's own `indentLeft` is drawn (it was ignored), and a list indents no further than its sixth level;
   - a rule takes a full line of body text, and a one-line header or footer has the line height of body text;
+  - `bold`, `italic`, `underline` and `keepNext` set to `false` turn off what a heading, a quote, a header row or a link
+    turns on (`false` did nothing before);
+  - a header row's bold is for its cells' own paragraphs and headings, not for a list, quote or table in them;
   - a `lineHeight` or `defaultSize` of zero or less is ignored, and `defaultSize` is drawn to the half point.
 
   **To do:** nothing, if the new look is fine. If you stored page counts or page numbers from `onLayout`, or compare
@@ -40,6 +43,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `styles: { heading1: { size: 20 }, list: { spaceAfter: 8 }, inlineCode: { size: 11 }, footnote: { lineHeight: 1.079 } }`
   on the document. A page count from last-word's PHP `layout()` agrees when that version uses the same defaults;
   until then, use `onLayout`'s.
+
+### Fixed
+
+- **Text at a tight line height is cut between lines at the end of a page.** At a `lineHeight` of about 1 or less, no
+  place to cut was found, so a paragraph moved whole to the next page, or ran past the end of a page it did not fit.
+  **Nothing to do.**
 
 ## [0.9.0] - 2026-12-22
 

@@ -7,6 +7,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DocViewer } from "../src";
 import { carlitoFaces } from "../src/fonts";
+import { lineBreakpoints, measure } from "../src/measure";
 import type { Block, Doc, DocStyles } from "../src/types";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -157,6 +158,51 @@ describe("the default look", () => {
   });
 });
 
+describe("formatting a style turns on and a run turns off", () => {
+  const off = { bold: false, italic: false, underline: false };
+  const span = (el: HTMLElement, text: string) => Array.from(el.querySelectorAll<HTMLElement>("span")).find((s) => s.textContent === text)!;
+
+  it("draws bold, italic and underline set to false as plain", () => {
+    const blocks: Block[] = [
+      { type: "heading", level: 2, runs: [{ text: "heavy" }, { text: "light", ...off }] },
+      { type: "quote", blocks: [{ type: "paragraph", runs: [{ text: "slanted" }, { text: "upright", ...off }] }] },
+      { type: "paragraph", runs: [{ text: "linked", link: "https://example.com/" }, { text: "bare", link: "https://example.com/", ...off }, { text: "struck", link: "https://example.com/", strike: true, ...off }] },
+    ];
+    both(blocks, undefined, (el) => {
+      expect([span(el, "heavy").style.fontWeight, span(el, "light").style.fontWeight]).toEqual(["", "400"]);
+      expect([span(el, "slanted").style.fontStyle, span(el, "upright").style.fontStyle]).toEqual(["", "normal"]);
+      expect(["linked", "bare", "struck"].map((t) => span(el, t).querySelector("a")!.style.textDecoration)).toEqual(["underline", "none", "none"]);
+      expect(span(el, "struck").style.textDecoration).toBe("line-through");
+    });
+  });
+
+  it("makes a header row's own paragraphs and headings bold, unless a run says not, and nothing deeper", () => {
+    const runs = [{ text: "head" }, { text: "plain", bold: false }];
+    const cell: Block[] = [{ type: "paragraph", runs }, { type: "list", items: [li("item")] }, { type: "quote", blocks: [p("quoted")] }];
+    both([{ type: "table", rows: [{ header: true, cells: [{ blocks: cell }] }] }], undefined, (el) => {
+      expect(["head", "plain", "item", "quoted"].map((t) => span(el, t).style.fontWeight)).toEqual(["700", "400", "", ""]);
+    });
+  });
+
+  it("asks for the faces it then draws", () => {
+    const only = (block: Block) => carlitoFaces({ blocks: [block] });
+    const regular = ['400 normal 16px "LW Carlito"'];
+    expect(only({ type: "heading", level: 1, runs: [{ text: "x", bold: false }] })).toEqual(regular);
+    expect(only({ type: "quote", blocks: [{ type: "paragraph", runs: [{ text: "x", italic: false }] }] })).toEqual(regular);
+    expect(only({ type: "table", rows: [{ header: true, cells: [{ blocks: [{ type: "list", items: [li("x")] }] }] }] })).toEqual(regular);
+  });
+
+  it("keeps a heading with the next block unless it says not", () => {
+    const measured = (more: object) => {
+      const blocks = [heading(1, more), p("next")];
+      act(() => root.render(<DocViewer doc={{ blocks }} />));
+      return measure(host.querySelector<HTMLElement>("[data-lw-measure]")!, blocks).items[0];
+    };
+    expect(measured({})).toMatchObject({ keepNext: true });
+    expect(measured({ keepNext: false })).not.toHaveProperty("keepNext");
+  });
+});
+
 describe("a document's `styles`", () => {
   it("sets every heading", () => {
     both(headings, everyKey, (el) => {
@@ -275,5 +321,36 @@ describe("a document's `styles`", () => {
       expect(host.querySelector(`[data-page] [data-block="b${i}"]`)!.innerHTML).toBe(measured);
     });
     expect(host.querySelector('[data-lw-measure-block="1"]')!.innerHTML).toContain("font-size: 15.5pt");
+  });
+});
+
+describe("where a page may cut text", () => {
+  // The rects a browser gives: as tall as the font (18px), whatever the line height.
+  const cuts = (lineHeight: string, tops: number[]): number[] => {
+    host.innerHTML = `<div style="line-height: ${lineHeight}">text</div>`;
+    const el = host.firstElementChild as HTMLElement;
+    el.getBoundingClientRect = () => ({ top: 0, height: 100 }) as DOMRect;
+    const proto = Range.prototype as unknown as { getClientRects?: () => DOMRect[] };
+    const was = proto.getClientRects;
+    proto.getClientRects = () => tops.map((top) => ({ top, bottom: top + 18, height: 18 }) as DOMRect);
+    try {
+      return lineBreakpoints(el);
+    } finally {
+      if (was) proto.getClientRects = was;
+      else delete proto.getClientRects;
+    }
+  };
+
+  it("is the bottom of each line's text but the last", () => {
+    expect(cuts("20px", [1, 21, 41])).toEqual([19, 39]);
+  });
+
+  it("is between two lines closer than the font is tall", () => {
+    expect(cuts("15px", [-2, 13, 28])).toEqual([15, 30]);
+    expect(cuts("16px", [-1, 15, 31])).toEqual([16, 32]);
+  });
+
+  it("is nowhere in a line of text at two heights", () => {
+    expect(cuts("20px", [1, 6, 30])).toEqual([24]);
   });
 });
