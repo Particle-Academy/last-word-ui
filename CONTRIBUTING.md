@@ -32,7 +32,8 @@ revisions.ts    tracked-changes FAIL-SAFE: find `revision` keys, which runs are 
 fields.ts       band field tokens and the Word date-time picture formatter (pure)
 footnotes.ts    numbering, keyed by Run identity
 table-grid.ts   HTML-style spans -> grid columns, joinPrevious, header rows
-style.ts        pt helpers, Word's writer defaults, CSS sanitising, typography()
+doc-styles.ts   THE table of default sizes and spacing, `doc.styles` over it, and which neighbours touch
+style.ts        pt helpers, CSS sanitising, typography()
 fonts.ts        the bundled Carlito: faces, their sha256, @font-face CSS, carlitoFaces(doc)
 font-urls.ts    new URL("../fonts/...", import.meta.url) for the injected @font-face
 fonts/          (package root) Carlito 1.104 TTFs, UNMODIFIED, with OFL.txt and NOTICE
@@ -78,10 +79,18 @@ demo/agreement  the harness that records the viewer goldens for last-word's layo
   from `data:image/...`, colours only as `#RRGGBB` (`hex()`), and font names go
   through `fontStack()`. Keep it that way for any new field.
 - **Defaults mirror the writer**, so the preview matches Word's rendering of
-  the same file: 8pt after a paragraph, Calibri 11, heading sizes
-  20/16/14/13/12/11, a header-row fill of `#E7E7E7`, cell padding of 3/5.4pt,
-  0.5pt single borders, and a band at 9pt in `#6B7280`. They live in `style.ts`
-  and `render.tsx`; their COLOURS live in `document.colors.ts`.
+  the same file. Every size, space, line height and indent of a kind of text is in
+  ONE table, `DOC_STYLE_DEFAULTS` in `doc-styles.ts`, and a renderer takes it from
+  `ctx.look`, never from a literal. `tests/fixtures/doc-styles.json` holds the table to
+  last-word-js's; when last-word moves a value, regenerate it and follow:
+  `node scripts/doc-styles-fixture.mjs <path to last-word-js>`. The rest (a header-row
+  fill of `#E7E7E7`, cell padding of 3/5.4pt, 0.5pt single borders, a band at 9pt in
+  `#6B7280`) lives in `style.ts` and `render.tsx`; COLOURS live in `document.colors.ts`.
+- **A style belongs to a paragraph, as in the file.** `quote` sets only the quote's
+  own paragraphs and `footnote` only the note's own; a table cell starts again from
+  `paragraph`. List items, and code blocks, touch another of their style (Word's
+  contextual spacing), so a block's space depends on its neighbours: `neighbours()`
+  works that out once, and the measuring copy and the pages are given the same answer.
 - **The document's colours are data; the chrome follows the theme.** A sheet is
   white paper in every app colour scheme, so nothing on it reads a `--fancy-*`
   token that flips in dark mode. Every colour literal in the TypeScript lives in

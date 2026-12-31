@@ -73,25 +73,26 @@ export function carlitoFaces(doc: Doc): string[] {
           runs(b.runs, bold, italic);
           break;
         case "heading":
-          runs(b.runs, true, italic);
+          runs(b.runs, true, false);
           break;
         case "list": {
           const items = (xs: unknown): void => {
             if (!Array.isArray(xs)) return;
             for (const it of xs as Array<{ runs?: unknown; children?: unknown }>) {
-              runs(it?.runs, bold, italic);
+              runs(it?.runs, bold, false);
               items(it?.children);
             }
           };
           items(b.items);
           break;
         }
+        // Only a quote's own paragraphs are italic, as render.tsx draws them.
         case "quote":
           blocks(b.blocks, bold, true);
           break;
         case "table":
           for (const row of Array.isArray(b.rows) ? b.rows : []) {
-            for (const cell of Array.isArray(row?.cells) ? row.cells : []) blocks(cell?.blocks, bold || row.header === true, italic);
+            for (const cell of Array.isArray(row?.cells) ? row.cells : []) blocks(cell?.blocks, bold || row.header === true, false);
           }
           break;
         default:

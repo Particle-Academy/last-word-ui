@@ -23,7 +23,8 @@ import type { RenderChart } from "./chart";
 import type { RenderSignField } from "./sign-fields";
 import { carlitoUrls } from "./font-urls";
 import { carlitoFaces, fontFaceCss } from "./fonts";
-import { DEFAULT_SIZE, DEFAULT_SPACE_AFTER, FOOTNOTE_SEPARATOR_PT, num, pt, px, typography as typographyStyle } from "./style";
+import { docLook, neighbours, type Neighbours } from "./doc-styles";
+import { FOOTNOTE_SEPARATOR_PT, pt, px, typography as typographyStyle } from "./style";
 import { VIEWER_CSS } from "./viewer-css";
 import { PAPER } from "./document.colors";
 import type { Block, Doc, TableBlock } from "./types";
@@ -184,6 +185,8 @@ export function DocViewer({
   const geometry = stretches[0]!.geometry;
   const numbering = useMemo(() => numberFootnotes(doc), [doc]);
   const blocks: Block[] = useMemo(() => (Array.isArray(doc?.blocks) ? doc.blocks : []), [doc]);
+  // What stands either side of each block, which decides the space of a list or of code.
+  const near = useMemo(() => neighbours(blocks), [blocks]);
   const blockStretch = useMemo(() => blockStretches(stretches, blocks.length), [stretches, blocks]);
   // Which stretch each footnote is in: it sets at the width of the page holding its mark.
   const noteStretch = useMemo(() => {
@@ -226,8 +229,8 @@ export function DocViewer({
   const ctx: RenderContext = useMemo(
     () => ({
       marks: numbering.marks,
-      size: num(doc?.defaultSize, DEFAULT_SIZE),
-      spaceAfter: DEFAULT_SPACE_AFTER,
+      look: docLook(doc),
+      text: "paragraph",
       contentWidth: geometry.contentWidth,
       ...(renderChart ? { renderChart } : {}),
       ...(renderField ? { renderField } : {}),
@@ -318,7 +321,7 @@ export function DocViewer({
     }
   }, [layout, geometry, stretches, scale, onLayout, font, notShown, revisions]);
 
-  const typography: CSSProperties = typographyStyle(doc?.defaultFont, ctx.size);
+  const typography: CSSProperties = typographyStyle(doc?.defaultFont, ctx.look.paragraph.size);
   const ready = layout !== null && font !== "pending";
 
   return (
@@ -401,7 +404,7 @@ export function DocViewer({
                 style={{ display: "flow-root", ...(stretches.length > 1 ? { width: pt(stretches[k]!.geometry.contentWidth) } : {}) }}
               >
                 <RenderCtx.Provider value={{ ...ctxOf(k), measuring: true }}>
-                  <BlockView block={b} />
+                  <BlockView block={b} near={near[i]!} />
                 </RenderCtx.Provider>
               </div>
             );
@@ -460,6 +463,7 @@ export function DocViewer({
                 docFields={docFields}
                 numbering={numbering}
                 blocks={blocks}
+                near={near}
                 heights={layout.heights}
               />
             );
@@ -485,10 +489,11 @@ interface PageViewProps {
   docFields: Omit<PageFields, "page" | "pages">;
   numbering: FootnoteNumbering;
   blocks: Block[];
+  near: Neighbours[];
   heights: number[];
 }
 
-function PageView({ page, pages, section, sectionPages, start, stretch, box, scale, typography, ctx, docFields, numbering, blocks, heights }: PageViewProps) {
+function PageView({ page, pages, section, sectionPages, start, stretch, box, scale, typography, ctx, docFields, numbering, blocks, near, heights }: PageViewProps) {
   const n = page.index + 1;
   const g: PageGeometry = stretch.geometry;
   const docPage = stretch.page;
@@ -547,7 +552,7 @@ function PageView({ page, pages, section, sectionPages, start, stretch, box, sca
           <RenderCtx.Provider value={ctx}>
             <div data-lw-content="">
               {page.fragments.map((f, i) => (
-                <FragmentView key={i} fragment={f} block={blocks[f.item]!} whole={heights[f.item] ?? 0} />
+                <FragmentView key={i} fragment={f} block={blocks[f.item]!} near={near[f.item]!} whole={heights[f.item] ?? 0} />
               ))}
             </div>
             {notes.length > 0 && (
@@ -577,7 +582,7 @@ function PageView({ page, pages, section, sectionPages, start, stretch, box, sca
   );
 }
 
-function FragmentView({ fragment, block, whole }: { fragment: Fragment; block: Block; whole: number }): ReactNode {
+function FragmentView({ fragment, block, near, whole }: { fragment: Fragment; block: Block; near: Neighbours; whole: number }): ReactNode {
   const id = blockId(fragment.item);
   if (fragment.type === "table") {
     return (
@@ -595,7 +600,7 @@ function FragmentView({ fragment, block, whole }: { fragment: Fragment; block: B
   if (isWhole) {
     return (
       <div data-block={id} style={{ display: "flow-root" }}>
-        <BlockView block={block} />
+        <BlockView block={block} near={near} />
       </div>
     );
   }
@@ -608,7 +613,7 @@ function FragmentView({ fragment, block, whole }: { fragment: Fragment; block: B
       style={{ height: px(fragment.end - fragment.start), overflow: "hidden" }}
     >
       <div style={{ display: "flow-root", marginTop: px(-fragment.start) }}>
-        <BlockView block={block} />
+        <BlockView block={block} near={near} />
       </div>
     </div>
   );

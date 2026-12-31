@@ -257,6 +257,40 @@ export interface Page {
   evenFooter?: Band | BlocksBand;
 }
 
+/** Sizes and spacing in points; `lineHeight` is a multiple of single spacing. */
+export interface TextStyle {
+  size?: number;
+  spaceBefore?: number;
+  spaceAfter?: number;
+  lineHeight?: number;
+}
+
+/**
+ * A document's own sizes and spacing, by kind of text. What is left out keeps its default,
+ * and what a block or a run says itself wins.
+ */
+export interface DocStyles {
+  /** Accepted and never drawn: no block is set in it, in the viewer or in the file. */
+  title?: TextStyle;
+  heading1?: TextStyle;
+  heading2?: TextStyle;
+  heading3?: TextStyle;
+  heading4?: TextStyle;
+  heading5?: TextStyle;
+  heading6?: TextStyle;
+  /** Its size is the document's `defaultSize`. */
+  paragraph?: Omit<TextStyle, "size">;
+  /** `indentLeft` is the first level's; each level below adds as much again. */
+  list?: TextStyle & { indentLeft?: number };
+  quote?: TextStyle & { indentLeft?: number; indentRight?: number };
+  codeBlock?: TextStyle & { indentLeft?: number; indentRight?: number };
+  inlineCode?: Pick<TextStyle, "size">;
+  footnote?: TextStyle;
+}
+
+/** `DocStyles` with every value stated. */
+export type DocStylesInForce = { [Style in keyof DocStyles]-?: Required<NonNullable<DocStyles[Style]>> };
+
 /** Document properties (last-word 0.16.0). */
 export interface DocMeta {
   /** Word's Author property: what an `{author}` field in a band shows. */
@@ -272,5 +306,7 @@ export interface Doc {
   page?: Page;
   defaultFont?: string;
   defaultSize?: number;
+  /** The document's own sizes and spacing, set once for each kind of text. */
+  styles?: DocStyles;
   [key: string]: unknown;
 }

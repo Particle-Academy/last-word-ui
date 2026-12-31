@@ -10,6 +10,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`doc.styles` is drawn.** The document's own sizes and spacing for `heading1` to `heading6`, `paragraph`, `list`,
+  `quote`, `codeBlock`, `inlineCode` and `footnote` (`size`, `spaceBefore`, `spaceAfter`, `lineHeight`, `indentLeft`,
+  `indentRight`), as last-word writes them: a block or run that says otherwise wins, and a value last-word refuses is
+  ignored. Measuring, page breaks and drawing use the same values. New types: `DocStyles`, `TextStyle`,
+  `DocStylesInForce`. No newer last-word package is needed. The README has the table. **Nothing to do** for a document
+  without `styles`.
+
+### Changed
+
+- **BREAKING: a document may break onto pages differently than before, and may have a different number of pages.** The
+  viewer's default sizes and spacing are now last-word's, so a page looks as the file does:
+  - heading 1 is 18pt (was 20pt);
+  - inline code is 10pt everywhere (was the size of the text around it);
+  - the items of a list touch, and so do two lists in a row (were 8pt apart); the space after the last item stays;
+  - a footnote's text is at single line spacing (was 1.079), and a list, picture or quote in a footnote has its own
+    size and spacing (was the footnote's);
+  - the quote style (indent, italic, grey) is applied to the quote's own paragraphs only. A list, heading, table, code
+    block or picture in a quote is no longer moved in or slanted, a quote in a quote is not indented twice, and a
+    paragraph's own `indentLeft` replaces the quote's instead of adding to it;
+  - a list item's own `indentLeft` is drawn (it was ignored), and a list indents no further than its sixth level;
+  - a rule takes a full line of body text, and a one-line header or footer has the line height of body text;
+  - a `lineHeight` or `defaultSize` of zero or less is ignored, and `defaultSize` is drawn to the half point.
+
+  **To do:** nothing, if the new look is fine. If you stored page counts or page numbers from `onLayout`, or compare
+  screenshots, take them again. To keep the old look, set
+  `styles: { heading1: { size: 20 }, list: { spaceAfter: 8 }, inlineCode: { size: 11 }, footnote: { lineHeight: 1.079 } }`
+  on the document. A page count from last-word's PHP `layout()` agrees when that version uses the same defaults;
+  until then, use `onLayout`'s.
+
 ## [0.9.0] - 2026-12-22
 
 ### Changed

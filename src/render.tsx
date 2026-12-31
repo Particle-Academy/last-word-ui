@@ -8,14 +8,12 @@ import { isDeletedRun } from "./revisions";
 import { SignFieldBox, signField, type RenderSignField } from "./sign-fields";
 import { PX_PER_PT } from "./geometry";
 import { INK } from "./document.colors";
+import { ALONE, docLook, listIndent, neighbours, type DocLook, type Neighbours, type TextLook } from "./doc-styles";
 import {
   BAND_COLOR,
   BAND_SIZE,
   CODE_FILL,
-  DEFAULT_SPACE_AFTER,
-  FOOTNOTE_SIZE,
   HEADER_FILL,
-  HEADING_SIZES,
   LINK_COLOR,
   MONO,
   QUOTE_COLOR,
@@ -23,6 +21,7 @@ import {
   borderCss,
   fontStack,
   hex,
+  lineMultiple,
   num,
   paragraphStyle,
   pt,
@@ -50,10 +49,10 @@ export interface RenderContext {
   marks: Map<Run, number>;
   /** Set in headers and footers: `{page}` / `{pages}` become these numbers. */
   fields?: PageFields;
-  /** Point size a paragraph inherits. */
-  size: number;
-  /** Space after a paragraph that does not say. */
-  spaceAfter: number;
+  /** The sizes and spacing of every kind of text in this document. */
+  look: DocLook;
+  /** What a plain paragraph is here: body text, a quote's own or a footnote's own. */
+  text: "paragraph" | "quote" | "footnote";
   /** Text column in points. */
   contentWidth: number;
   /** Runs draw bold (a table header row). */
@@ -71,8 +70,8 @@ const ZWSP = String.fromCharCode(0x200b);
 
 export const RenderCtx = createContext<RenderContext>({
   marks: EMPTY_MARKS,
-  size: 11,
-  spaceAfter: DEFAULT_SPACE_AFTER,
+  look: docLook({ blocks: [] }),
+  text: "paragraph",
   contentWidth: 468,
 });
 
@@ -97,6 +96,7 @@ function RunView({ run }: { run: Run }) {
   const deco = [run.underline ? "underline" : "", run.strike ? "line-through" : ""].filter(Boolean).join(" ");
   if (run.smallCaps) s.fontVariant = "small-caps";
   if (typeof run.size === "number" && run.size > 0) s.fontSize = pt(run.size);
+  else if (run.code) s.fontSize = pt(ctx.look.inlineCode.size);
   if (typeof run.font === "string" && run.font !== "") s.fontFamily = fontStack(run.font);
   if (typeof run.letterSpacing === "number" && Number.isFinite(run.letterSpacing)) s.letterSpacing = pt(run.letterSpacing);
   if (run.code) {
@@ -153,23 +153,36 @@ export function Runs({ runs }: { runs: unknown }) {
 
 // ── Blocks ─────────────────────────────────────────────────────────────────
 
-export function BlockView({ block }: { block: Block }) {
+/** Blocks in order, each told what stands either side of it. */
+function Blocks({ blocks, near }: { blocks: unknown; near?: Neighbours }) {
+  const list = Array.isArray(blocks) ? (blocks as Block[]) : [];
+  const beside = neighbours(list, near);
+  return list.map((b, i) => <BlockView key={i} block={b} near={beside[i]!} />);
+}
+
+export function BlockView({ block, near = ALONE }: { block: Block; near?: Neighbours }) {
   const ctx = useContext(RenderCtx);
+  // What stands in the text but is not text (a picture, a chart, a rule) is a body paragraph.
+  const body = ctx.look.paragraph;
   switch (block?.type) {
-    case "paragraph":
+    case "paragraph": {
+      const look = ctx.look[ctx.text];
+      const quoted: CSSProperties = ctx.text === "quote" ? { fontStyle: "italic", color: QUOTE_COLOR } : {};
       return (
-        <div data-lw-kind="paragraph" style={spacingStyle(block, ctx.spaceAfter)}>
-          <Text as="p" style={paragraphStyle(block, ctx.size)}>
+        <div data-lw-kind="paragraph" style={spacingStyle(block, look)}>
+          <Text as="p" style={{ ...paragraphStyle(block, look), ...quoted }}>
             <Runs runs={block.runs} />
           </Text>
         </div>
       );
+    }
     case "heading": {
       const level = [1, 2, 3, 4, 5, 6].includes(block.level) ? block.level : 1;
+      const look = ctx.look[`heading${level}`];
       const Tag = `h${level}` as "h1";
       return (
-        <div data-lw-kind="heading" style={spacingStyle(block, 6, 12)}>
-          <Heading as={Tag} weight="bold" style={{ ...paragraphStyle(block, HEADING_SIZES[level - 1]!), fontWeight: 700 }}>
+        <div data-lw-kind="heading" style={spacingStyle(block, look)}>
+          <Heading as={Tag} weight="bold" style={{ ...paragraphStyle(block, look), fontWeight: 700 }}>
             <Runs runs={block.runs} />
           </Heading>
         </div>
@@ -178,38 +191,40 @@ export function BlockView({ block }: { block: Block }) {
     case "list":
       return (
         <div data-lw-kind="list" style={{ display: "flow-root" }}>
-          <ListLevel items={block.items} ordered={block.ordered === true} />
+          <ListLevel items={block.items} ordered={block.ordered === true} first={near.before !== "list"} last={near.after !== "list"} />
         </div>
       );
     case "table":
       return <TableView block={block} />;
-    case "code":
+    case "code": {
+      const look = ctx.look.codeBlock;
+      // Every line is a paragraph of this style, so the space is only round a run of them.
+      const space = {
+        spaceBefore: near.before === "codeBlock" ? 0 : look.spaceBefore,
+        spaceAfter: near.after === "codeBlock" ? 0 : look.spaceAfter,
+      };
       return (
-        <div data-lw-kind="code" style={{ display: "flow-root" }}>
+        <div data-lw-kind="code" style={spacingStyle({}, space)}>
           <Text
             as="div"
             style={{
-              margin: 0,
+              ...paragraphStyle({}, look),
               fontFamily: MONO,
-              fontSize: pt(10),
-              lineHeight: SINGLE_LINE,
               backgroundColor: CODE_FILL,
-              color: "inherit",
-              whiteSpace: "pre-wrap",
-              overflowWrap: "break-word",
             }}
           >
             {typeof block.text === "string" && block.text !== "" ? block.text : ZWSP}
           </Text>
         </div>
       );
+    }
+    // A quote is a style of its own paragraphs, not a box: a list, a heading, a table or a
+    // picture in one keeps its own style and place, as in the file.
     case "quote":
       return (
-        <div data-lw-kind="quote" style={{ display: "flow-root", marginLeft: pt(36), fontStyle: "italic", color: QUOTE_COLOR }}>
-          <WithContext value={{ contentWidth: ctx.contentWidth - 36 }}>
-            {(Array.isArray(block.blocks) ? block.blocks : []).map((b, i) => (
-              <BlockView key={i} block={b} />
-            ))}
+        <div data-lw-kind="quote" style={{ display: "flow-root" }}>
+          <WithContext value={{ text: "quote" }}>
+            <Blocks blocks={block.blocks} near={near} />
           </WithContext>
         </div>
       );
@@ -219,8 +234,8 @@ export function BlockView({ block }: { block: Block }) {
       return <ChartView block={block} />;
     case "hr":
       return (
-        <div data-lw-kind="hr" style={{ display: "flow-root", paddingBottom: pt(ctx.spaceAfter) }}>
-          <div style={{ height: pt(ctx.size * SINGLE_LINE), display: "flex", alignItems: "flex-end" }}>
+        <div data-lw-kind="hr" style={spacingStyle({}, body)}>
+          <div style={{ height: pt(body.size * body.lineHeight * SINGLE_LINE + HR_RULE), display: "flex", alignItems: "flex-end" }}>
             <Separator className="w-full" />
           </div>
         </div>
@@ -241,25 +256,56 @@ export function BlockView({ block }: { block: Block }) {
   }
 }
 
-function ListLevel({ items, ordered }: { items: unknown; ordered: boolean }) {
-  const ctx = useContext(RenderCtx);
+/** An empty line's bottom border: the 1pt Word leaves above the rule, and the 0.75pt rule. */
+const HR_RULE = 1.75;
+
+interface ListLevelProps {
+  items: unknown;
+  ordered: boolean;
+  /** 0-based. */
+  level?: number;
+  /** Where the text of the item holding this level starts, in points from the column. */
+  from?: number;
+  /** Whether this level's first (last) item is the first (last) of a run of items. */
+  first: boolean;
+  last: boolean;
+}
+
+/** The space of a list item: against another item none, unless the item or `styles.list` says one. */
+function itemSpace(item: ListItem, look: DocLook, first: boolean, last: boolean): Pick<TextLook, "spaceBefore" | "spaceAfter"> {
+  if (!look.listTouches) return look.list;
+  const says = Number.isFinite(item?.spaceBefore) || Number.isFinite(item?.spaceAfter);
+  const { spaceBefore, spaceAfter } = look.paragraph;
+  return { spaceBefore: says || first ? spaceBefore : 0, spaceAfter: says || last ? spaceAfter : 0 };
+}
+
+function ListLevel({ items, ordered, level = 0, from = 0, first, last }: ListLevelProps) {
+  const { look } = useContext(RenderCtx);
   const list = Array.isArray(items) ? (items as ListItem[]) : [];
+  const at = listIndent(look, level);
   const style: CSSProperties = {
     margin: 0,
-    paddingLeft: pt(36),
+    paddingLeft: pt(Math.max(0, at - from)),
+    // An item set further right than the level inside it.
+    ...(at < from ? { marginLeft: pt(at - from) } : {}),
     listStyleType: ordered ? "decimal" : "disc",
-    fontSize: pt(ctx.size),
+    fontSize: pt(look.list.size),
   };
-  const children = list.map((item, i) => (
-    <li key={i} style={{ paddingLeft: pt(0) }}>
-      <div style={spacingStyle(item, ctx.spaceAfter)}>
-        <Text as="div" style={paragraphStyle({ ...item, indentLeft: 0 }, ctx.size)}>
-          <Runs runs={item?.runs} />
-        </Text>
-      </div>
-      {Array.isArray(item?.children) && item.children.length > 0 && <ListLevel items={item.children} ordered={ordered} />}
-    </li>
-  ));
+  const children = list.map((item, i) => {
+    const nested = Array.isArray(item?.children) && item.children.length > 0;
+    const ends = last && i === list.length - 1;
+    const left = num(item?.indentLeft, at);
+    return (
+      <li key={i} style={{ marginLeft: pt(left - at), lineHeight: lineMultiple(item, look.list) * SINGLE_LINE }}>
+        <div style={spacingStyle(item, itemSpace(item, look, first && i === 0, ends && !nested))}>
+          <Text as="div" style={paragraphStyle({ ...item, indentLeft: 0 }, look.list)}>
+            <Runs runs={item?.runs} />
+          </Text>
+        </div>
+        {nested && <ListLevel items={item.children} ordered={ordered} level={level + 1} from={left} first={false} last={ends} />}
+      </li>
+    );
+  });
   return ordered ? <ol style={style}>{children}</ol> : <ul style={style}>{children}</ul>;
 }
 
@@ -273,7 +319,7 @@ function ImageView({ block }: { block: ImageBlock }) {
   // a request the reader never agreed to make (a tracking pixel).
   const src = typeof block.src === "string" && IMAGE_SRC.test(block.src) ? block.src : null;
   return (
-    <div data-lw-kind="image" style={{ display: "flow-root", paddingBottom: pt(ctx.spaceAfter) }}>
+    <div data-lw-kind="image" style={spacingStyle({}, ctx.look.paragraph)}>
       {src ? (
         <ImageViewer
           src={src}
@@ -307,7 +353,7 @@ function ChartView({ block }: { block: ChartBlock }) {
   );
   const height = num(block.heightPx, width * 0.6);
   return (
-    <div data-lw-kind="chart" style={{ display: "flow-root", paddingBottom: pt(ctx.spaceAfter) }}>
+    <div data-lw-kind="chart" style={spacingStyle({}, ctx.look.paragraph)}>
       <ChartBox block={block} width={width} height={height} measuring={ctx.measuring} renderChart={ctx.renderChart} />
     </div>
   );
@@ -411,12 +457,11 @@ export function TableView({ block, rows }: { block: TableBlock; rows?: number[] 
                       <WithContext
                         value={{
                           bold: header || ctx.bold,
+                          text: "paragraph",
                           contentWidth: (ctx.contentWidth * widthPct * (pct.slice(gc.col, gc.col + gc.colSpan).reduce((a, b) => a + b, 0) / 100)) / 100,
                         }}
                       >
-                        {(Array.isArray(cell.blocks) ? cell.blocks : []).map((b, i) => (
-                          <BlockView key={i} block={b} />
-                        ))}
+                        <Blocks blocks={cell.blocks} />
                       </WithContext>
                     </Table.Cell>
                   );
@@ -449,7 +494,7 @@ export function BandView({ band }: { band: Band | BlocksBand }) {
   if (isBlocksBand(band)) {
     return (
       <WithContext value={{ marks: EMPTY_MARKS }}>
-        {band.blocks.map((b, i) => (b?.type === "pageBreak" || b?.type === "chart" ? null : <BlockView key={i} block={b} />))}
+        <Blocks blocks={band.blocks.filter((b) => b?.type !== "pageBreak" && b?.type !== "chart")} />
       </WithContext>
     );
   }
@@ -461,7 +506,8 @@ export function BandView({ band }: { band: Band | BlocksBand }) {
         display: "grid",
         gridTemplateColumns: "1fr auto 1fr",
         fontSize: pt(num(band.size, BAND_SIZE)),
-        lineHeight: SINGLE_LINE,
+        // The band's paragraph has no space either side, and the line height of body text.
+        lineHeight: ctx.look.paragraph.lineHeight * SINGLE_LINE,
         color: hex(band.color) ?? BAND_COLOR,
         whiteSpace: "pre",
       }}
@@ -473,16 +519,18 @@ export function BandView({ band }: { band: Band | BlocksBand }) {
   );
 }
 
-/** One footnote as it sits at the foot of a page: its number, then its blocks at 10pt. */
+/** One footnote as it sits at the foot of a page: its number, then its blocks. */
 export function FootnoteView({ id, footnote }: { id: number; footnote: Footnote }) {
+  const look = useContext(RenderCtx).look.footnote;
+  // The number stands on the first line, so it takes the space above that line too.
+  const opening = Array.isArray(footnote.blocks) ? footnote.blocks[0] : undefined;
+  const above = opening?.type === "paragraph" ? Math.max(0, num(opening.spaceBefore, look.spaceBefore)) : 0;
   return (
     <div data-footnote={id} style={{ display: "flex", gap: pt(3) }}>
-      <sup style={{ fontSize: pt(FOOTNOTE_SIZE * 0.65), lineHeight: 1, paddingTop: pt(2) }}>{id}</sup>
+      <sup style={{ fontSize: pt(look.size * 0.65), lineHeight: 1, paddingTop: pt(2 + above) }}>{id}</sup>
       <div style={{ flex: 1, minWidth: 0 }}>
-        <WithContext value={{ marks: EMPTY_MARKS, size: FOOTNOTE_SIZE, spaceAfter: 0 }}>
-          {(Array.isArray(footnote.blocks) ? footnote.blocks : []).map((b, i) => (
-            <BlockView key={i} block={b} />
-          ))}
+        <WithContext value={{ marks: EMPTY_MARKS, text: "footnote" }}>
+          <Blocks blocks={footnote.blocks} />
         </WithContext>
       </div>
     </div>

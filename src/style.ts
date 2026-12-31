@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Border, BoxBorders, ParagraphProps } from "./types";
+import type { TextLook } from "./doc-styles";
 import { INK } from "./document.colors";
 
 /** A length in points, as CSS. The page is laid out in pt so it matches the file 1:1. */
@@ -8,20 +9,14 @@ export const px = (n: number): string => `${Math.round(n * 1000) / 1000}px`;
 
 /**
  * Word's single line spacing for a body font is about 1.17 of its size; a
- * last-word `lineHeight` is a multiple of that. 259/240 is the writer's
- * default ("1.08 auto").
+ * last-word `lineHeight` is a multiple of that. The default sizes, spaces and
+ * line heights are in doc-styles.ts.
  */
 export const SINGLE_LINE = 1.17;
-export const DEFAULT_LINE_MULTIPLE = 259 / 240;
-/** The writer's paragraph spacing after, unasked: 160 twips. */
-export const DEFAULT_SPACE_AFTER = 8;
 export const DEFAULT_FONT = "Calibri";
-export const DEFAULT_SIZE = 11;
-export const HEADING_SIZES = [20, 16, 14, 13, 12, 11] as const;
 // The writer's colours are document data: see document.colors.ts.
 export { HEADER_FILL, CODE_FILL, LINK_COLOR, QUOTE_COLOR, BAND_COLOR } from "./document.colors";
 export const BAND_SIZE = 9;
-export const FOOTNOTE_SIZE = 10;
 /** The rule above a page's footnotes, and the space it takes. */
 export const FOOTNOTE_SEPARATOR_PT = 12;
 
@@ -104,14 +99,17 @@ export function borderCss(b: Border | undefined): string | undefined {
   return `${pt(width)} ${style} ${hex(b.color) ?? INK}`;
 }
 
-/** The paragraph box: indents, alignment, shading, borders and line height. */
-export function paragraphStyle(p: ParagraphProps, size: number): CSSProperties {
+/**
+ * The paragraph box: indents, alignment, shading, borders and line height, each its own
+ * where it says one, else what its style (`look`) says.
+ */
+export function paragraphStyle(p: ParagraphProps, look: TextLook): CSSProperties {
   const s: CSSProperties = {
     margin: 0,
-    marginLeft: pt(num(p.indentLeft, 0)),
-    marginRight: pt(num(p.indentRight, 0)),
-    fontSize: pt(size),
-    lineHeight: num(p.lineHeight, DEFAULT_LINE_MULTIPLE) * SINGLE_LINE,
+    marginLeft: pt(num(p.indentLeft, look.indentLeft)),
+    marginRight: pt(num(p.indentRight, look.indentRight)),
+    fontSize: pt(look.size),
+    lineHeight: lineMultiple(p, look) * SINGLE_LINE,
     color: "inherit",
     fontWeight: "inherit",
     whiteSpace: "pre-wrap",
@@ -122,6 +120,12 @@ export function paragraphStyle(p: ParagraphProps, size: number): CSSProperties {
   if (fill) s.backgroundColor = fill;
   Object.assign(s, boxBorders(p.borders));
   return s;
+}
+
+/** The line height a paragraph is set at. One of zero or less is not written, so its style's stands. */
+export function lineMultiple(p: ParagraphProps, look: TextLook): number {
+  const own = num(p?.lineHeight, 0);
+  return own > 0 ? own : look.lineHeight;
 }
 
 /** Paragraph borders: the edge, plus a little padding so text does not touch the rule. */
@@ -152,10 +156,10 @@ export function boxBorders(b: BoxBorders | undefined): CSSProperties {
 }
 
 /** The space a paragraph-shaped block takes above and below its box. */
-export function spacingStyle(p: ParagraphProps, defaultAfter: number, defaultBefore = 0): CSSProperties {
+export function spacingStyle(p: ParagraphProps, look: Pick<TextLook, "spaceBefore" | "spaceAfter">): CSSProperties {
   return {
     display: "flow-root",
-    paddingTop: pt(Math.max(0, num(p.spaceBefore, defaultBefore))),
-    paddingBottom: pt(Math.max(0, num(p.spaceAfter, defaultAfter))),
+    paddingTop: pt(Math.max(0, num(p?.spaceBefore, look.spaceBefore))),
+    paddingBottom: pt(Math.max(0, num(p?.spaceAfter, look.spaceAfter))),
   };
 }

@@ -1,0 +1,904 @@
+{
+ "about": "last-word's table of default sizes and spacing, and what its `styles` object comes to. Generated from last-word-js, never edited: node scripts/doc-styles-fixture.mjs <path to last-word-js>.",
+ "sourceSha256": "d6e95f9373f309ed5bed3d4c1199e04b65c101b3c348050aca2db082bd125908",
+ "defaults": {
+  "title": {
+   "size": 28,
+   "spaceBefore": 0,
+   "spaceAfter": 12,
+   "lineHeight": 1.079
+  },
+  "heading1": {
+   "size": 18,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "heading2": {
+   "size": 16,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "heading3": {
+   "size": 14,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "heading4": {
+   "size": 13,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "heading5": {
+   "size": 12,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "heading6": {
+   "size": 11,
+   "spaceBefore": 12,
+   "spaceAfter": 6,
+   "lineHeight": 1.079
+  },
+  "paragraph": {
+   "spaceBefore": 0,
+   "spaceAfter": 8,
+   "lineHeight": 1.079
+  },
+  "list": {
+   "size": 11,
+   "spaceBefore": 0,
+   "spaceAfter": 0,
+   "lineHeight": 1.079,
+   "indentLeft": 36
+  },
+  "quote": {
+   "size": 11,
+   "spaceBefore": 0,
+   "spaceAfter": 8,
+   "lineHeight": 1.079,
+   "indentLeft": 36,
+   "indentRight": 0
+  },
+  "codeBlock": {
+   "size": 10,
+   "spaceBefore": 0,
+   "spaceAfter": 0,
+   "lineHeight": 1,
+   "indentLeft": 0,
+   "indentRight": 0
+  },
+  "inlineCode": {
+   "size": 10
+  },
+  "footnote": {
+   "size": 10,
+   "spaceBefore": 0,
+   "spaceAfter": 0,
+   "lineHeight": 1
+  }
+ },
+ "limits": {
+  "size": [
+   1,
+   1638
+  ],
+  "spaceBefore": [
+   0,
+   1584
+  ],
+  "spaceAfter": [
+   0,
+   1584
+  ],
+  "lineHeight": [
+   0.06,
+   132
+  ],
+  "indentLeft": [
+   0,
+   1584
+  ],
+  "indentRight": [
+   0,
+   1584
+  ]
+ },
+ "cases": [
+  {
+   "name": "every setting",
+   "doc": {
+    "styles": {
+     "title": {
+      "size": 30,
+      "spaceBefore": 2,
+      "spaceAfter": 14,
+      "lineHeight": 1
+     },
+     "heading1": {
+      "size": 20,
+      "spaceBefore": 18,
+      "spaceAfter": 9,
+      "lineHeight": 1.2
+     },
+     "heading2": {
+      "size": 15.5
+     },
+     "heading3": {
+      "spaceBefore": 0
+     },
+     "heading4": {
+      "spaceAfter": 3
+     },
+     "heading5": {
+      "lineHeight": 1.5
+     },
+     "heading6": {
+      "size": 10
+     },
+     "paragraph": {
+      "spaceBefore": 1,
+      "spaceAfter": 6,
+      "lineHeight": 1.15
+     },
+     "list": {
+      "size": 10.5,
+      "spaceBefore": 1.5,
+      "spaceAfter": 3,
+      "lineHeight": 1.3,
+      "indentLeft": 18
+     },
+     "quote": {
+      "size": 12,
+      "spaceBefore": 4,
+      "spaceAfter": 4,
+      "lineHeight": 1.4,
+      "indentLeft": 24,
+      "indentRight": 24
+     },
+     "codeBlock": {
+      "size": 9,
+      "spaceBefore": 6,
+      "spaceAfter": 7,
+      "lineHeight": 1.1,
+      "indentLeft": 12,
+      "indentRight": 6
+     },
+     "inlineCode": {
+      "size": 9.5
+     },
+     "footnote": {
+      "size": 8,
+      "spaceBefore": 1,
+      "spaceAfter": 2,
+      "lineHeight": 1.05
+     }
+    }
+   },
+   "effective": {
+    "title": {
+     "size": 30,
+     "spaceBefore": 2,
+     "spaceAfter": 14,
+     "lineHeight": 1
+    },
+    "heading1": {
+     "size": 20,
+     "spaceBefore": 18,
+     "spaceAfter": 9,
+     "lineHeight": 1.2
+    },
+    "heading2": {
+     "size": 15.5,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading3": {
+     "size": 14,
+     "spaceBefore": 0,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading4": {
+     "size": 13,
+     "spaceBefore": 12,
+     "spaceAfter": 3,
+     "lineHeight": 1.079
+    },
+    "heading5": {
+     "size": 12,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.5
+    },
+    "heading6": {
+     "size": 10,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "paragraph": {
+     "spaceBefore": 1,
+     "spaceAfter": 6,
+     "lineHeight": 1.15
+    },
+    "list": {
+     "size": 10.5,
+     "spaceBefore": 1.5,
+     "spaceAfter": 3,
+     "lineHeight": 1.3,
+     "indentLeft": 18
+    },
+    "quote": {
+     "size": 12,
+     "spaceBefore": 4,
+     "spaceAfter": 4,
+     "lineHeight": 1.4,
+     "indentLeft": 24,
+     "indentRight": 24
+    },
+    "codeBlock": {
+     "size": 9,
+     "spaceBefore": 6,
+     "spaceAfter": 7,
+     "lineHeight": 1.1,
+     "indentLeft": 12,
+     "indentRight": 6
+    },
+    "inlineCode": {
+     "size": 9.5
+    },
+    "footnote": {
+     "size": 8,
+     "spaceBefore": 1,
+     "spaceAfter": 2,
+     "lineHeight": 1.05
+    }
+   },
+   "listIndents": [
+    18,
+    36,
+    54,
+    72,
+    90,
+    108
+   ]
+  },
+  {
+   "name": "the paragraph alone: quotes and lists follow it, headings do not",
+   "doc": {
+    "styles": {
+     "paragraph": {
+      "spaceBefore": 3,
+      "spaceAfter": 4,
+      "lineHeight": 1.5
+     }
+    }
+   },
+   "effective": {
+    "title": {
+     "size": 28,
+     "spaceBefore": 0,
+     "spaceAfter": 12,
+     "lineHeight": 1.079
+    },
+    "heading1": {
+     "size": 18,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading2": {
+     "size": 16,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading3": {
+     "size": 14,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading4": {
+     "size": 13,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading5": {
+     "size": 12,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading6": {
+     "size": 11,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "paragraph": {
+     "spaceBefore": 3,
+     "spaceAfter": 4,
+     "lineHeight": 1.5
+    },
+    "list": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1.5,
+     "indentLeft": 36
+    },
+    "quote": {
+     "size": 11,
+     "spaceBefore": 3,
+     "spaceAfter": 4,
+     "lineHeight": 1.5,
+     "indentLeft": 36,
+     "indentRight": 0
+    },
+    "codeBlock": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1,
+     "indentLeft": 0,
+     "indentRight": 0
+    },
+    "inlineCode": {
+     "size": 10
+    },
+    "footnote": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1
+    }
+   },
+   "listIndents": [
+    36,
+    72,
+    108,
+    144,
+    180,
+    216
+   ]
+  },
+  {
+   "name": "the old look of last-word-js",
+   "doc": {
+    "styles": {
+     "heading1": {
+      "size": 20
+     },
+     "list": {
+      "spaceAfter": 8
+     },
+     "inlineCode": {
+      "size": 11
+     }
+    }
+   },
+   "effective": {
+    "title": {
+     "size": 28,
+     "spaceBefore": 0,
+     "spaceAfter": 12,
+     "lineHeight": 1.079
+    },
+    "heading1": {
+     "size": 20,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading2": {
+     "size": 16,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading3": {
+     "size": 14,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading4": {
+     "size": 13,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading5": {
+     "size": 12,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading6": {
+     "size": 11,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "paragraph": {
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079
+    },
+    "list": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079,
+     "indentLeft": 36
+    },
+    "quote": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079,
+     "indentLeft": 36,
+     "indentRight": 0
+    },
+    "codeBlock": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1,
+     "indentLeft": 0,
+     "indentRight": 0
+    },
+    "inlineCode": {
+     "size": 11
+    },
+    "footnote": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1
+    }
+   },
+   "listIndents": [
+    36,
+    72,
+    108,
+    144,
+    180,
+    216
+   ]
+  },
+  {
+   "name": "a document with another default size",
+   "doc": {
+    "defaultSize": 14,
+    "styles": {
+     "quote": {
+      "size": 11
+     },
+     "list": {
+      "indentLeft": 6
+     }
+    }
+   },
+   "effective": {
+    "title": {
+     "size": 28,
+     "spaceBefore": 0,
+     "spaceAfter": 12,
+     "lineHeight": 1.079
+    },
+    "heading1": {
+     "size": 18,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading2": {
+     "size": 16,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading3": {
+     "size": 14,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading4": {
+     "size": 13,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading5": {
+     "size": 12,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading6": {
+     "size": 11,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "paragraph": {
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079
+    },
+    "list": {
+     "size": 14,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1.079,
+     "indentLeft": 6
+    },
+    "quote": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079,
+     "indentLeft": 36,
+     "indentRight": 0
+    },
+    "codeBlock": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1,
+     "indentLeft": 0,
+     "indentRight": 0
+    },
+    "inlineCode": {
+     "size": 10
+    },
+    "footnote": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1
+    }
+   },
+   "listIndents": [
+    6,
+    12,
+    18,
+    24,
+    30,
+    36
+   ]
+  },
+  {
+   "name": "settings for text the document does not have",
+   "doc": {
+    "styles": {
+     "heading6": {
+      "size": 9
+     },
+     "footnote": {
+      "size": 8
+     },
+     "codeBlock": {
+      "spaceAfter": 4
+     }
+    }
+   },
+   "effective": {
+    "title": {
+     "size": 28,
+     "spaceBefore": 0,
+     "spaceAfter": 12,
+     "lineHeight": 1.079
+    },
+    "heading1": {
+     "size": 18,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading2": {
+     "size": 16,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading3": {
+     "size": 14,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading4": {
+     "size": 13,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading5": {
+     "size": 12,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "heading6": {
+     "size": 9,
+     "spaceBefore": 12,
+     "spaceAfter": 6,
+     "lineHeight": 1.079
+    },
+    "paragraph": {
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079
+    },
+    "list": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1.079,
+     "indentLeft": 36
+    },
+    "quote": {
+     "size": 11,
+     "spaceBefore": 0,
+     "spaceAfter": 8,
+     "lineHeight": 1.079,
+     "indentLeft": 36,
+     "indentRight": 0
+    },
+    "codeBlock": {
+     "size": 10,
+     "spaceBefore": 0,
+     "spaceAfter": 4,
+     "lineHeight": 1,
+     "indentLeft": 0,
+     "indentRight": 0
+    },
+    "inlineCode": {
+     "size": 10
+    },
+    "footnote": {
+     "size": 8,
+     "spaceBefore": 0,
+     "spaceAfter": 0,
+     "lineHeight": 1
+    }
+   },
+   "listIndents": [
+    36,
+    72,
+    108,
+    144,
+    180,
+    216
+   ]
+  }
+ ],
+ "refused": [
+  {
+   "styles": {
+    "size": 1
+   },
+   "at": [
+    [
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "Heading1": {
+     "size": 12
+    }
+   },
+   "at": [
+    [
+     "Heading1"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": 20
+   },
+   "at": [
+    [
+     "heading1"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": null
+   },
+   "at": [
+    [
+     "heading1"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "size": null
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "size": "20"
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "size": true
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "size": 0
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "size": 1638.5,
+     "spaceAfter": -1,
+     "spaceBefore": 1585,
+     "lineHeight": 0.05
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "size"
+    ],
+    [
+     "heading1",
+     "spaceAfter"
+    ],
+    [
+     "heading1",
+     "spaceBefore"
+    ],
+    [
+     "heading1",
+     "lineHeight"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "heading1": {
+     "indentLeft": 10,
+     "color": "#FF0000"
+    }
+   },
+   "at": [
+    [
+     "heading1",
+     "indentLeft"
+    ],
+    [
+     "heading1",
+     "color"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "paragraph": {
+     "size": 12
+    }
+   },
+   "at": [
+    [
+     "paragraph",
+     "size"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "inlineCode": {
+     "spaceAfter": 1
+    }
+   },
+   "at": [
+    [
+     "inlineCode",
+     "spaceAfter"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "list": {
+     "indentRight": 1,
+     "indentLeft": -1
+    }
+   },
+   "at": [
+    [
+     "list",
+     "indentRight"
+    ],
+    [
+     "list",
+     "indentLeft"
+    ]
+   ]
+  },
+  {
+   "styles": {
+    "quote": {
+     "lineHeight": 133
+    },
+    "codeBlock": {
+     "size": 9
+    }
+   },
+   "at": [
+    [
+     "quote",
+     "lineHeight"
+    ]
+   ]
+  },
+  {
+   "styles": [
+    1,
+    2
+   ],
+   "at": [
+    []
+   ]
+  },
+  {
+   "styles": "big",
+   "at": [
+    []
+   ]
+  }
+ ]
+}

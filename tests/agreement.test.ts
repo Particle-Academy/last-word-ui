@@ -16,7 +16,7 @@ import type { Doc } from "../src/types";
  * still produce the pages it produced. A packer change that moves a break
  * fails here, and is then a change both sides must make together.
  */
-const SHA256 = "6d1ea6f675d289ddc927fd8d27ae509373ef4fe10c10ab03eafec58c0a5eaa53";
+const SHA256 = "b45d707acab626f44a533740641a20f6908b1715cac5d9022d628e8c06adc9c7";
 
 interface Case {
   id: string;

@@ -90,6 +90,38 @@ what to draw at exactly that size, or `undefined` to leave that chart to the
 default. Chart blocks carry `data-lw-chart`; a placeholder carries
 `data-lw-chart-placeholder`.
 
+### Sizes and spacing: `doc.styles`
+
+A document that says nothing about its look draws in last-word's defaults. An
+optional `styles` object on the document sets them once for each kind of text:
+
+```ts
+const doc = {
+  styles: { heading1: { size: 20 }, paragraph: { spaceAfter: 6 }, list: { indentLeft: 18 } },
+  blocks: [/* ... */],
+};
+```
+
+| style | size | before | after | line | indent |
+|---|---|---|---|---|---|
+| `heading1` to `heading6` | 18, 16, 14, 13, 12, 11 | 12 | 6 | 1.079 | |
+| `paragraph` | the document's `defaultSize` (11) | 0 | 8 | 1.079 | |
+| `list` | `defaultSize` | 0 | 0 | the paragraph's | `indentLeft` 36, per level |
+| `quote` | `defaultSize` | the paragraph's | the paragraph's | the paragraph's | `indentLeft` 36, `indentRight` 0 |
+| `codeBlock` | 10 | 0 | 0 | 1 | `indentLeft` 0, `indentRight` 0 |
+| `inlineCode` | 10 | | | | |
+| `footnote` | 10 | 0 | 0 | 1 | |
+
+The keys are `size`, `spaceBefore`, `spaceAfter`, `lineHeight`, `indentLeft` and
+`indentRight`: points, and a multiple for `lineHeight`. What a block or a run says
+itself wins over `styles`, and `styles` wins over the defaults. A name or a value
+last-word refuses (a size of 0, a string) is ignored and the default is drawn.
+`title` is accepted and draws nothing: no block is set in it.
+
+While `list` has no space of its own, its items touch and the list as a whole has
+the paragraph's space around it. `quote` applies to the quote's own paragraphs; a
+list, a heading or a table inside a quote keeps its own style and place.
+
 ### Stable handles
 
 The root carries `data-lw-viewer`. Each page carries `data-page` (1-based), each
@@ -122,8 +154,9 @@ Calibri, and text with no font named, draws in a **bundled Carlito** (family
 every printable ASCII and Latin-1 advance is identical in all four styles, so
 lines break where Calibri's would. Because the font ships with the package, a
 document paginates the same on a machine with Calibri, with Arial, or with
-neither, and the count agrees with last-word's `Agent::layout()` (PHP, 0.17.0),
-which measures with the same font's metrics.
+neither. last-word's `Agent::layout()` (PHP) measures with the same font's
+metrics, and gives the same count when its version uses the same default sizes and
+spacing (above). Where the two differ, `onLayout` is what this viewer drew.
 
 - Kerning and ligatures are off, as they are in Word by default, so a line is
   exactly the sum of its advances.

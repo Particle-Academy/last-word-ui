@@ -10,7 +10,7 @@ is, is in [README.md](./README.md). Notes for working ON this repo's code are in
 npm install @particle-academy/last-word-ui @particle-academy/react-fancy react react-dom
 ```
 
-- **Peers:** `@particle-academy/react-fancy` `>=5.0.0`, `react ^19`,
+- **Peers:** `@particle-academy/react-fancy` `>=6.33.0 <7.0.0`, `react ^19`,
   `react-dom ^19`. **Node:** `>=22`.
 - **Charts are optional:** install `@particle-academy/fancy-echarts echarts` to
   draw chart blocks; without them each chart is a sized, labelled placeholder.
@@ -36,6 +36,13 @@ found with `search-backend-packages`.
 - **Props:** `doc`, `fit` (`"width" | "none"`), `scale`, `maxScale`, `gap`,
   `filename`, `now`, `onLayout`, `injectStyles`, `renderChart`, `renderField`,
   `id`, `className`, `style`. The full table is in the [README](./README.md).
+- **Sizes and spacing:** `doc.styles` sets `size`, `spaceBefore`, `spaceAfter`,
+  `lineHeight`, `indentLeft` and `indentRight` for `heading1` to `heading6`,
+  `paragraph`, `list`, `quote`, `codeBlock`, `inlineCode` and `footnote`, e.g.
+  `{ styles: { heading1: { size: 20 }, paragraph: { spaceAfter: 6 } } }`. Which
+  keys each takes, and the defaults, are in the README's table. A block or run that
+  says otherwise wins; an unknown name or an out-of-range value is ignored. Body
+  text's size is `defaultSize`, not `styles.paragraph.size`.
 - **Signing fields:** a Doc may carry fine-print's signing nodes
   (`{ type: "signatureField" | "initialsField" | "dateSignedField", id, signer,
   required?, label? }`). Each draws as a box at fine-print's size
@@ -59,6 +66,8 @@ found with `search-backend-packages`.
 - **Render the object you were given.** Footnote numbering is keyed by run
   identity, so deep-cloning the Doc between numbering and render loses the
   marks.
+- **Do not hard-code a page count or a page's contents.** The defaults follow
+  last-word's, so an upgrade can move a page break. Read `onLayout`.
 - **Under a CSP without `'unsafe-inline'` styles**, pass
   `injectStyles={false}` and `import "@particle-academy/last-word-ui/styles.css"`.
   Allow the bundled font files in `font-src`.
