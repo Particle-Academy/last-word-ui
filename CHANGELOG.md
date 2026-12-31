@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-30
+
 ### Added
 
 - **`doc.styles` is drawn.** The document's own sizes and spacing for `heading1` to `heading6`, `paragraph`, `list`,
@@ -41,8 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **To do:** nothing, if the new look is fine. If you stored page counts or page numbers from `onLayout`, or compare
   screenshots, take them again. To keep the old look, set
   `styles: { heading1: { size: 20 }, list: { spaceAfter: 8 }, inlineCode: { size: 11 }, footnote: { lineHeight: 1.079 } }`
-  on the document. A page count from last-word's PHP `layout()` agrees when that version uses the same defaults;
-  until then, use `onLayout`'s.
+  on the document. A page count from last-word's PHP `layout()` agrees from last-word 0.24.0 on.
 
 ### Fixed
 
